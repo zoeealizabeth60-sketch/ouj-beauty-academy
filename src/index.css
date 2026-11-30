@@ -1,0 +1,83 @@
+@import "tailwindcss";
+
+:root {
+  --ouj-light-rose: #FCE7EF;
+  --ouj-soft-blush: #FFF5F8;
+  --ouj-rose-pink: #F16B9B;
+  --ouj-vibrant-pink: #E84D8A;
+  --ouj-deep-berry: #D83F7D;
+  --ouj-white: #FFFFFF;
+  --ouj-champagne-gold: #D4AD79;
+  --ouj-deep-plum: #351C2A;
+  --ouj-rose-grey: #A78B98;
+  --ouj-muted-ink: #6D4E5E;
+}
+
+@layer base {
+  html {
+    scroll-behavior: auto;
+    font-family: 'DM Sans', system-ui, -apple-system, sans-serif;
+    color: var(--ouj-deep-plum);
+    background-color: var(--ouj-soft-blush);
+  }
+
+  body {
+    overflow-x: hidden;
+    background-color: var(--ouj-soft-blush);
+    color: var(--ouj-deep-plum);
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: 'Playfair Display', Georgia, serif;
+    text-wrap: balance;
+  }
+}
+
+/* Marquee keyframes for Hero Bottom Ticker */
+@keyframes ouj-marquee {
+  0% {
+    transform: translate3d(0%, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-ouj-marquee {
+  display: flex;
+  width: max-content;
+  animation: ouj-marquee 32s linear infinite;
+}
+
+.animate-ouj-marquee:hover {
+  animation-play-state: paused;
+}
+
+/* Editorial hairlines & luxury shadow utilities */
+.ouj-hairline {
+  border-color: rgba(53, 28, 42, 0.1);
+}
+
+.ouj-gold-hairline {
+  border-color: rgba(212, 173, 121, 0.42);
+}
+
+.ouj-perspective {
+  perspective: 1200px;
+}
+
+.ouj-preserve-3d {
+  transform-style: preserve-3d;
+}
+
+/* Accessible focus ring */
+:focus-visible {
+  outline: 2px solid #D83F7D;
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-ouj-marquee {
+    animation: none;
+  }
+}

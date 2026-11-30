@@ -1,0 +1,6 @@
+{
+  "name": "OUJ — Online Beautician Academy",
+  "description": "Luxury online beauty and makeup artistry academy offering 28 structured classes, practical techniques, and certificate eligibility from home.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
