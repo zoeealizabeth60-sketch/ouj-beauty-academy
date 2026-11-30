@@ -1,28 +1,40 @@
 @import "tailwindcss";
 
+@theme {
+  --breakpoint-sm: 36rem;
+  --breakpoint-md: 37.5rem;
+}
+
 :root {
   --ouj-light-rose: #FCE7EF;
   --ouj-soft-blush: #FFF5F8;
   --ouj-rose-pink: #F16B9B;
-  --ouj-vibrant-pink: #E84D8A;
-  --ouj-deep-berry: #D83F7D;
+  --ouj-vibrant-pink: #F01E76;
+  --ouj-deep-berry: #D81868;
   --ouj-white: #FFFFFF;
   --ouj-champagne-gold: #D4AD79;
-  --ouj-deep-plum: #351C2A;
+  --ouj-deep-plum: #260718;
   --ouj-rose-grey: #A78B98;
-  --ouj-muted-ink: #6D4E5E;
+  --ouj-muted-ink: #5E3B4D;
 }
 
 @layer base {
   html {
     scroll-behavior: auto;
+    overflow-x: clip;
     font-family: 'DM Sans', system-ui, -apple-system, sans-serif;
     color: var(--ouj-deep-plum);
     background-color: var(--ouj-soft-blush);
   }
 
+  @media (min-width: 600px) and (max-width: 1120px) {
+    html {
+      font-size: clamp(10.5px, 1.5vw, 16px);
+    }
+  }
+
   body {
-    overflow-x: hidden;
+    overflow-x: clip;
     background-color: var(--ouj-soft-blush);
     color: var(--ouj-deep-plum);
   }
@@ -53,9 +65,18 @@
   animation-play-state: paused;
 }
 
+/* Subtle Picture 3 organic blush-marble swirl backdrop */
+.ouj-blush-swirl {
+  background-color: #FFF7FA;
+  background-image:
+    radial-gradient(ellipse 65% 45% at 15% 20%, rgba(252, 224, 236, 0.72) 0%, transparent 65%),
+    radial-gradient(ellipse 55% 50% at 85% 75%, rgba(249, 206, 226, 0.55) 0%, transparent 65%),
+    repeating-radial-gradient(circle at 80% 18%, rgba(247, 212, 227, 0.22) 0, rgba(247, 212, 227, 0.22) 24px, transparent 24px, transparent 54px);
+}
+
 /* Editorial hairlines & luxury shadow utilities */
 .ouj-hairline {
-  border-color: rgba(53, 28, 42, 0.1);
+  border-color: rgba(38, 7, 24, 0.1);
 }
 
 .ouj-gold-hairline {
@@ -72,7 +93,7 @@
 
 /* Accessible focus ring */
 :focus-visible {
-  outline: 2px solid #D83F7D;
+  outline: 2px solid #F01E76;
   outline-offset: 2px;
 }
 

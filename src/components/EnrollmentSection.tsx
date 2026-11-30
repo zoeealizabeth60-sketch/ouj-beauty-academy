@@ -176,42 +176,42 @@ export const EnrollmentSection: React.FC<EnrollmentSectionProps> = ({ onSuccess 
     <section
       id="enroll"
       ref={sectionRef}
-      className="relative overflow-hidden bg-white py-20 md:py-28"
+      className="ouj-blush-swirl relative overflow-hidden py-16 sm:py-20 md:py-28"
     >
-      <div className="relative z-20 mx-auto max-w-[1320px] px-5 sm:px-8 lg:px-12">
-        <div className="grid grid-cols-1 items-stretch gap-10 lg:grid-cols-12 lg:gap-12">
-          {/* Left Editorial Column — Conversion Context & Photography */}
-          <div className="flex flex-col justify-between lg:col-span-5">
+      <div className="relative z-20 mx-auto max-w-[1320px] px-4 sm:px-8 lg:px-12">
+        <div className="grid grid-cols-1 items-stretch gap-8 md:grid-cols-12 md:gap-8 lg:gap-12">
+          {/* Left Editorial Column — Conversion Context & Blush Highlights Panel */}
+          <div className="flex flex-col justify-between md:col-span-5">
             <div>
-              <p className="enroll-left-reveal text-xs font-semibold tracking-[0.24em] text-[#D83F7D] uppercase">
+              <p className="enroll-left-reveal text-xs font-semibold tracking-[0.24em] text-[#D81868] uppercase">
                 Enrollment Inquiry
               </p>
-              <h2 className="enroll-left-reveal mt-3 font-display text-[clamp(2rem,3.6vw,3.25rem)] leading-[1.08] font-medium text-[#351C2A]">
+              <h2 className="enroll-left-reveal mt-3 font-display text-[clamp(1.9rem,4vw,3.1rem)] leading-[1.08] font-semibold text-[#260718]">
                 Your Beauty Journey Starts Here.
               </h2>
-              <p className="enroll-left-reveal mt-5 text-base leading-[1.7] text-[#5B3B4C]">
+              <p className="enroll-left-reveal mt-4 text-[15px] leading-[1.7] text-[#5E3B4D] sm:text-base">
                 Take the first step towards learning professional beauty and
                 makeup skills. Share your details and our team will guide you
                 through the enrollment process.
               </p>
 
-              {/* Editorial Summary Rows */}
-              <dl className="enroll-left-reveal mt-8 divide-y divide-[#351C2A]/10 border-y border-[#351C2A]/10">
-                <div className="flex items-center justify-between py-3.5 text-sm">
-                  <dt className="text-[#6D4E5E]">Program Structure</dt>
-                  <dd className="font-semibold tabular-nums text-[#351C2A]">
+              {/* Champagne-Blush Summary Panel */}
+              <dl className="enroll-left-reveal mt-7 space-y-3 rounded-2xl border border-[#EAD0B8] bg-gradient-to-br from-[#FDF2F6] via-[#FFF9FA] to-[#F9EADA]/65 p-5 shadow-[0_10px_28px_rgba(220,59,118,0.06)] sm:p-6">
+                <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 border-b border-[#F4DCE6] pb-3 text-sm">
+                  <dt className="text-[#5E3B4D]">Program Structure</dt>
+                  <dd className="font-semibold tabular-nums text-[#260718]">
                     28 Online Classes · 6 Modules
                   </dd>
                 </div>
-                <div className="flex items-center justify-between py-3.5 text-sm">
-                  <dt className="text-[#6D4E5E]">Complete Course Fee</dt>
-                  <dd className="font-semibold tabular-nums text-[#D83F7D]">
+                <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 border-b border-[#F4DCE6] pb-3 text-sm">
+                  <dt className="text-[#5E3B4D]">Complete Course Fee</dt>
+                  <dd className="font-semibold tabular-nums text-[#D81868]">
                     PKR 14,999
                   </dd>
                 </div>
-                <div className="flex items-center justify-between py-3.5 text-sm">
-                  <dt className="text-[#6D4E5E]">Guidance Channel</dt>
-                  <dd className="font-semibold text-[#351C2A]">
+                <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 text-sm">
+                  <dt className="text-[#5E3B4D]">Guidance Channel</dt>
+                  <dd className="font-semibold text-[#260718]">
                     WhatsApp &amp; Email Confirmation
                   </dd>
                 </div>
@@ -219,7 +219,7 @@ export const EnrollmentSection: React.FC<EnrollmentSectionProps> = ({ onSuccess 
             </div>
 
             {/* Luxury Editorial Cosmetic Photography */}
-            <div className="enroll-img-mask relative mt-8 hidden overflow-hidden rounded-3xl border border-[#F16B9B]/20 lg:block">
+            <div className="enroll-img-mask relative mt-8 hidden overflow-hidden rounded-3xl border border-[#F4DCE6] md:block">
               <img
                 src={ASSETS.luxuryCosmeticsPink}
                 alt="Luxury rose-gold beauty and complexion essentials"
@@ -227,12 +227,12 @@ export const EnrollmentSection: React.FC<EnrollmentSectionProps> = ({ onSuccess 
                 loading="lazy"
                 referrerPolicy="no-referrer"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#351C2A]/80 via-[#351C2A]/20 to-transparent" />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#260718]/75 via-[#260718]/15 to-transparent" />
               <div className="absolute bottom-5 left-6 right-6 text-white">
-                <p className="text-[11px] font-semibold tracking-[0.2em] text-[#D4AD79] uppercase">
+                <p className="text-[11px] font-semibold tracking-[0.2em] text-[#FCE0EB] uppercase">
                   Direct Admissions Support
                 </p>
-                <p className="mt-1 text-sm text-white/90">
+                <p className="mt-1 text-sm text-white/95">
                   Receive course guidance, payment instructions, and onboarding
                   steps directly on WhatsApp and email.
                 </p>
@@ -241,18 +241,18 @@ export const EnrollmentSection: React.FC<EnrollmentSectionProps> = ({ onSuccess 
           </div>
 
           {/* Right Column — Conversion-Focused Editorial Lead Form */}
-          <div className="enroll-form-card lg:col-span-7">
-            <div className="relative h-full rounded-[28px] border border-[#F16B9B]/25 bg-[#FFF5F8]/55 p-7 shadow-[0_28px_70px_rgba(53,28,42,0.08)] sm:p-10 lg:p-12">
-              <div className="mb-7 flex flex-wrap items-center justify-between gap-4 border-b border-[#351C2A]/10 pb-5">
+          <div className="enroll-form-card md:col-span-7">
+            <div className="relative h-full rounded-[24px] border border-[#F4DCE6] bg-[#FFF8FA] p-5 shadow-[0_24px_60px_rgba(216,72,126,0.08)] sm:rounded-[28px] sm:p-7 lg:p-12">
+              <div className="mb-7 flex flex-wrap items-center justify-between gap-4 border-b border-[#F4DCE6] pb-5">
                 <div>
-                  <h3 className="font-display text-2xl font-medium text-[#351C2A]">
+                  <h3 className="font-display text-2xl font-medium text-[#2F1A24]">
                     Request Enrollment Guidance
                   </h3>
                   <p className="mt-1 text-sm text-[#6D4E5E]">
                     Complete all required details below to register your inquiry.
                   </p>
                 </div>
-                <span className="font-display text-lg font-medium italic text-[#D83F7D]">
+                <span className="font-display text-lg font-medium italic text-[#D8487E]">
                   OUJ Admissions
                 </span>
               </div>
@@ -260,7 +260,7 @@ export const EnrollmentSection: React.FC<EnrollmentSectionProps> = ({ onSuccess 
               {serverError && (
                 <div
                   role="alert"
-                  className="mb-6 rounded-2xl border border-[#D83F7D]/40 bg-[#FCE7EF] px-4 py-3.5 text-sm font-medium text-[#351C2A]"
+                  className="mb-6 rounded-2xl border border-[#DF5388]/40 bg-[#FCEAF0] px-4 py-3.5 text-sm font-medium text-[#2F1A24]"
                 >
                   {serverError}
                 </div>
@@ -271,9 +271,9 @@ export const EnrollmentSection: React.FC<EnrollmentSectionProps> = ({ onSuccess 
                 <div>
                   <label
                     htmlFor="ouj-full-name"
-                    className="mb-2 block text-xs font-semibold tracking-[0.14em] text-[#351C2A] uppercase"
+                    className="mb-2 block text-xs font-semibold tracking-[0.14em] text-[#2F1A24] uppercase"
                   >
-                    Full Name <span className="text-[#D83F7D]">*</span>
+                    Full Name <span className="text-[#D8487E]">*</span>
                   </label>
                   <input
                     id="ouj-full-name"
@@ -287,34 +287,34 @@ export const EnrollmentSection: React.FC<EnrollmentSectionProps> = ({ onSuccess 
                       }
                     }}
                     placeholder="Enter your full name"
-                    className={`w-full rounded-xl border bg-[#FFF5F8]/50 px-4 py-3.5 text-sm text-[#351C2A] placeholder-[#A78B98] transition-colors focus:bg-white focus:outline-none ${
+                    className={`w-full rounded-xl border bg-white px-4 py-3.5 text-base text-[#260718] placeholder-[#A78B98] transition-colors focus:outline-none sm:text-sm ${
                       fieldErrors.fullName
-                        ? 'border-[#D83F7D] ring-1 ring-[#D83F7D]'
-                        : 'border-[#351C2A]/15 focus:border-[#D83F7D]'
+                        ? 'border-[#D81868] ring-1 ring-[#D81868]'
+                        : 'border-[#F4DCE6] focus:border-[#F01E76]'
                     }`}
                   />
                   {fieldErrors.fullName && (
-                    <p className="mt-1.5 text-xs font-medium text-[#D83F7D]">
+                    <p className="mt-1.5 text-xs font-medium text-[#D81868]">
                       {fieldErrors.fullName}
                     </p>
                   )}
                 </div>
 
                 {/* 2. WhatsApp Number with Country Code + 3. Email Address */}
-                <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
-                  <div>
+                <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 md:grid-cols-12 md:gap-4 lg:gap-5">
+                  <div className="md:col-span-7 lg:col-span-6">
                     <label
                       htmlFor="ouj-whatsapp"
-                      className="mb-2 block text-xs font-semibold tracking-[0.14em] text-[#351C2A] uppercase"
+                      className="mb-2 block text-xs font-semibold tracking-[0.14em] text-[#260718] uppercase"
                     >
-                      WhatsApp Number <span className="text-[#D83F7D]">*</span>
+                      WhatsApp Number <span className="text-[#D81868]">*</span>
                     </label>
                     <div className="flex gap-2">
                       <select
                         aria-label="Country code"
                         value={countryCode}
                         onChange={(e) => setCountryCode(e.target.value)}
-                        className="w-28 shrink-0 rounded-xl border border-[#351C2A]/15 bg-[#FFF5F8]/50 px-2.5 py-3.5 text-sm font-medium text-[#351C2A] focus:border-[#D83F7D] focus:bg-white focus:outline-none"
+                        className="w-20 shrink-0 rounded-xl border border-[#F4DCE6] bg-white px-2 py-3.5 text-base font-medium text-[#260718] focus:border-[#F01E76] focus:outline-none min-[720px]:w-24 lg:w-28 sm:px-2.5 sm:text-sm"
                       >
                         {COUNTRY_CODES.map((c) => (
                           <option key={c.code} value={c.code}>
@@ -338,26 +338,26 @@ export const EnrollmentSection: React.FC<EnrollmentSectionProps> = ({ onSuccess 
                           }
                         }}
                         placeholder="300 1234567"
-                        className={`min-w-0 flex-1 rounded-xl border bg-[#FFF5F8]/50 px-4 py-3.5 text-sm tabular-nums text-[#351C2A] placeholder-[#A78B98] transition-colors focus:bg-white focus:outline-none ${
+                        className={`min-w-0 flex-1 rounded-xl border bg-white px-3.5 py-3.5 text-base tabular-nums text-[#260718] placeholder-[#A78B98] transition-colors focus:outline-none sm:text-sm lg:px-4 ${
                           fieldErrors.whatsappNumber
-                            ? 'border-[#D83F7D] ring-1 ring-[#D83F7D]'
-                            : 'border-[#351C2A]/15 focus:border-[#D83F7D]'
+                            ? 'border-[#D81868] ring-1 ring-[#D81868]'
+                            : 'border-[#F4DCE6] focus:border-[#F01E76]'
                         }`}
                       />
                     </div>
                     {fieldErrors.whatsappNumber && (
-                      <p className="mt-1.5 text-xs font-medium text-[#D83F7D]">
+                      <p className="mt-1.5 text-xs font-medium text-[#D81868]">
                         {fieldErrors.whatsappNumber}
                       </p>
                     )}
                   </div>
 
-                  <div>
+                  <div className="md:col-span-5 lg:col-span-6">
                     <label
                       htmlFor="ouj-email"
-                      className="mb-2 block text-xs font-semibold tracking-[0.14em] text-[#351C2A] uppercase"
+                      className="mb-2 block text-xs font-semibold tracking-[0.14em] text-[#260718] uppercase"
                     >
-                      Email Address <span className="text-[#D83F7D]">*</span>
+                      Email Address <span className="text-[#D81868]">*</span>
                     </label>
                     <input
                       id="ouj-email"
@@ -371,14 +371,14 @@ export const EnrollmentSection: React.FC<EnrollmentSectionProps> = ({ onSuccess 
                         }
                       }}
                       placeholder="you@example.com"
-                      className={`w-full rounded-xl border bg-[#FFF5F8]/50 px-4 py-3.5 text-sm text-[#351C2A] placeholder-[#A78B98] transition-colors focus:bg-white focus:outline-none ${
+                      className={`w-full rounded-xl border bg-white px-4 py-3.5 text-base text-[#260718] placeholder-[#A78B98] transition-colors focus:outline-none sm:text-sm ${
                         fieldErrors.email
-                          ? 'border-[#D83F7D] ring-1 ring-[#D83F7D]'
-                          : 'border-[#351C2A]/15 focus:border-[#D83F7D]'
+                          ? 'border-[#D81868] ring-1 ring-[#D81868]'
+                          : 'border-[#F4DCE6] focus:border-[#F01E76]'
                       }`}
                     />
                     {fieldErrors.email && (
-                      <p className="mt-1.5 text-xs font-medium text-[#D83F7D]">
+                      <p className="mt-1.5 text-xs font-medium text-[#D81868]">
                         {fieldErrors.email}
                       </p>
                     )}
@@ -389,16 +389,16 @@ export const EnrollmentSection: React.FC<EnrollmentSectionProps> = ({ onSuccess 
                 <div>
                   <label
                     htmlFor="ouj-goal"
-                    className="mb-2 block text-xs font-semibold tracking-[0.14em] text-[#351C2A] uppercase"
+                    className="mb-2 block text-xs font-semibold tracking-[0.14em] text-[#260718] uppercase"
                   >
                     Preferred Learning Goal{' '}
-                    <span className="text-[#D83F7D]">*</span>
+                    <span className="text-[#D81868]">*</span>
                   </label>
                   <select
                     id="ouj-goal"
                     value={learningGoal}
                     onChange={(e) => setLearningGoal(e.target.value)}
-                    className="w-full rounded-xl border border-[#351C2A]/15 bg-[#FFF5F8]/50 px-4 py-3.5 text-sm text-[#351C2A] focus:border-[#D83F7D] focus:bg-white focus:outline-none"
+                    className="w-full rounded-xl border border-[#F4DCE6] bg-white px-4 py-3.5 text-base text-[#260718] focus:border-[#F01E76] focus:outline-none sm:text-sm"
                   >
                     {LEARNING_GOALS.map((goal) => (
                       <option key={goal} value={goal}>
@@ -412,10 +412,10 @@ export const EnrollmentSection: React.FC<EnrollmentSectionProps> = ({ onSuccess 
                 <div>
                   <label
                     htmlFor="ouj-message"
-                    className="mb-2 block text-xs font-semibold tracking-[0.14em] text-[#351C2A] uppercase"
+                    className="mb-2 block text-xs font-semibold tracking-[0.14em] text-[#260718] uppercase"
                   >
                     Additional Message{' '}
-                    <span className="font-normal text-[#6D4E5E] normal-case">
+                    <span className="font-normal text-[#5E3B4D] normal-case">
                       (Optional)
                     </span>
                   </label>
@@ -425,7 +425,7 @@ export const EnrollmentSection: React.FC<EnrollmentSectionProps> = ({ onSuccess 
                     value={message}
                     onChange={(e) => setMessage(e.target.value)}
                     placeholder="Share your questions or preferred learning schedule..."
-                    className="w-full resize-none rounded-xl border border-[#351C2A]/15 bg-[#FFF5F8]/50 px-4 py-3 text-sm text-[#351C2A] placeholder-[#A78B98] transition-colors focus:border-[#D83F7D] focus:bg-white focus:outline-none"
+                    className="w-full resize-none rounded-xl border border-[#F4DCE6] bg-white px-4 py-3 text-base text-[#260718] placeholder-[#A78B98] transition-colors focus:border-[#F01E76] focus:outline-none sm:text-sm"
                   />
                 </div>
 
@@ -447,20 +447,20 @@ export const EnrollmentSection: React.FC<EnrollmentSectionProps> = ({ onSuccess 
                       }}
                       className={`mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded border transition-colors ${
                         consentAccepted
-                          ? 'border-[#D83F7D] bg-[#D83F7D] text-white'
-                          : 'border-[#351C2A]/30 bg-white'
+                          ? 'border-[#DF5388] bg-[#DF5388] text-white'
+                          : 'border-[#EBC7D6] bg-white'
                       }`}
                     >
                       {consentAccepted && <Check className="h-3.5 w-3.5" />}
                     </button>
-                    <span className="text-xs leading-relaxed text-[#5B3B4C]">
+                    <span className="text-xs leading-relaxed text-[#5C3D4C]">
                       I consent to OUJ — Online Beautician Academy sending my
                       enrollment confirmation and admissions guidance via WhatsApp
                       and email.
                     </span>
                   </label>
                   {fieldErrors.consentAccepted && (
-                    <p className="mt-1.5 text-xs font-medium text-[#D83F7D]">
+                    <p className="mt-1.5 text-xs font-medium text-[#D8487E]">
                       {fieldErrors.consentAccepted}
                     </p>
                   )}
@@ -470,7 +470,7 @@ export const EnrollmentSection: React.FC<EnrollmentSectionProps> = ({ onSuccess 
                 <button
                   type="submit"
                   disabled={submitting}
-                  className="group flex w-full items-center justify-center gap-3 rounded-full bg-gradient-to-r from-[#D83F7D] via-[#E84D8A] to-[#D83F7D] px-8 py-4.5 text-xs font-semibold tracking-[0.18em] text-white uppercase shadow-[0_16px_36px_rgba(216,63,125,0.3)] transition-all duration-300 hover:shadow-[0_20px_42px_rgba(216,63,125,0.4)] disabled:cursor-not-allowed disabled:opacity-70 cursor-pointer"
+                  className="group flex w-full items-center justify-center gap-3 rounded-full bg-gradient-to-r from-[#F6669A] to-[#DC3B76] px-8 py-4.5 text-xs font-semibold tracking-[0.16em] text-white uppercase shadow-[0_14px_30px_rgba(220,59,118,0.3)] transition-all duration-300 hover:brightness-105 hover:shadow-[0_18px_36px_rgba(220,59,118,0.4)] disabled:cursor-not-allowed disabled:opacity-70 cursor-pointer"
                 >
                   {submitting ? (
                     <>
@@ -486,7 +486,7 @@ export const EnrollmentSection: React.FC<EnrollmentSectionProps> = ({ onSuccess 
                 </button>
 
                 <div className="flex items-center justify-center gap-2 pt-1 text-center text-xs text-[#6D4E5E]">
-                  <ShieldCheck className="h-4 w-4 shrink-0 text-[#D4AD79]" />
+                  <ShieldCheck className="h-4 w-4 shrink-0 text-[#DF5388]" />
                   <span>
                     Your information will only be used to contact you regarding
                     OUJ enrollment.

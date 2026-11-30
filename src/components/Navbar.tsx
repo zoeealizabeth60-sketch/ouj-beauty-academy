@@ -21,7 +21,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onNavigate, activeSection }) => 
 
   useEffect(() => {
     const handleScroll = () => {
-      setScrolled(window.scrollY > 48);
+      setScrolled(window.scrollY > 40);
     };
     handleScroll();
     window.addEventListener('scroll', handleScroll, { passive: true });
@@ -38,6 +38,15 @@ export const Navbar: React.FC<NavbarProps> = ({ onNavigate, activeSection }) => 
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [mobileOpen]);
 
+  useEffect(() => {
+    if (!mobileOpen) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    return () => {
+      document.body.style.overflow = prevOverflow;
+    };
+  }, [mobileOpen]);
+
   const handleLinkClick = (id: string) => {
     setMobileOpen(false);
     onNavigate(id);
@@ -45,35 +54,35 @@ export const Navbar: React.FC<NavbarProps> = ({ onNavigate, activeSection }) => 
 
   return (
     <>
-      <header
-        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-          scrolled ? 'px-4 pt-3 md:px-8 md:pt-3' : 'px-4 pt-4 md:px-10 md:pt-5'
-        }`}
-      >
+      <header className="fixed top-2.5 sm:top-3.5 left-0 right-0 z-50 px-3 sm:px-6 pointer-events-none">
         <div
-          className={`mx-auto flex items-center justify-between gap-6 rounded-full border transition-all duration-300 ${
+          className={`pointer-events-auto mx-auto flex max-w-[1160px] items-center justify-between gap-2 sm:gap-4 rounded-full border transition-all duration-300 px-3.5 sm:px-6 ${
             scrolled
-              ? 'max-w-[1160px] bg-white/88 px-5 py-2.5 shadow-[0_14px_40px_rgba(53,28,42,0.09)] backdrop-blur-xl border-[#F16B9B]/20'
-              : 'max-w-[1320px] bg-white/70 px-6 py-3 shadow-[0_8px_30px_rgba(53,28,42,0.05)] backdrop-blur-md border-white/80'
+              ? 'border-[#F3C5D8] bg-white/94 py-1.5 sm:py-2 shadow-[0_16px_44px_rgba(38,7,24,0.18)] backdrop-blur-xl'
+              : 'border-white/25 bg-[#260718]/75 py-2 sm:py-2.5 shadow-[0_14px_38px_rgba(12,2,8,0.4)] backdrop-blur-xl'
           }`}
         >
-          {/* Zone 1: Brand Wordmark (single clean element) */}
+          {/* Zone 1: Picture 3 Wide-Tracked Editorial Wordmark */}
           <a
             href="#home"
             onClick={(e) => {
               e.preventDefault();
               handleLinkClick('home');
             }}
-            className="font-display text-2xl font-semibold tracking-[0.14em] text-[#351C2A] whitespace-nowrap shrink-0 transition-colors hover:text-[#D83F7D]"
+            className={`flex items-center gap-2 pl-1.5 sm:pl-2 font-display text-lg font-normal tracking-[0.22em] sm:tracking-[0.26em] whitespace-nowrap shrink-0 transition-colors sm:text-2xl ${
+              scrolled
+                ? 'text-[#260718] hover:text-[#E81B72]'
+                : 'text-white hover:text-[#FF78B4]'
+            }`}
             aria-label="OUJ Online Beautician Academy Home"
           >
-            OUJ
+            <span>OUJ</span>
           </a>
 
-          {/* Zone 2: Clean single-line navigation links */}
+          {/* Zone 2: Clean single-line cylindrical pill links */}
           <nav
             aria-label="Primary Navigation"
-            className="hidden lg:flex items-center gap-7"
+            className="hidden md:flex items-center gap-0.5 lg:gap-1"
           >
             {NAV_LINKS.map((link) => {
               const isActive = activeSection === link.id;
@@ -85,33 +94,28 @@ export const Navbar: React.FC<NavbarProps> = ({ onNavigate, activeSection }) => 
                     e.preventDefault();
                     handleLinkClick(link.id);
                   }}
-                  className={`relative py-1 text-[13.5px] font-medium tracking-wide whitespace-nowrap shrink-0 transition-colors duration-200 ${
-                    isActive
-                      ? 'text-[#D83F7D]'
-                      : 'text-[#351C2A]/80 hover:text-[#351C2A]'
+                  className={`rounded-full px-1.5 py-1 text-[10.5px] font-medium tracking-wide whitespace-nowrap shrink-0 transition-all duration-200 min-[720px]:px-2.5 min-[720px]:py-1.5 min-[720px]:text-[12px] lg:px-3.5 lg:text-[13px] ${
+                    scrolled
+                      ? isActive
+                        ? 'bg-[#FCE7F0] text-[#D81868] font-semibold'
+                        : 'text-[#3F1D2E] hover:bg-[#FFF5F8] hover:text-[#D81868]'
+                      : isActive
+                      ? 'bg-[#F01E76] text-white font-semibold shadow-[0_6px_16px_rgba(240,30,118,0.4)]'
+                      : 'text-white/85 hover:bg-white/12 hover:text-white'
                   }`}
                 >
                   {link.label}
-                  <span
-                    className={`absolute bottom-0 left-0 h-[1.5px] bg-[#D83F7D] transition-all duration-300 ${
-                      isActive ? 'w-full opacity-100' : 'w-0 opacity-0'
-                    }`}
-                  />
                 </a>
               );
             })}
           </nav>
 
-          {/* Zone 3: Primary CTA + Mobile Toggle */}
-          <div className="flex items-center gap-3 shrink-0">
+          {/* Zone 3: Promotional Hot-Pink Cylindrical CTA + Mobile Toggle */}
+          <div className="flex items-center gap-2 sm:gap-2.5 shrink-0">
             <button
               type="button"
               onClick={() => handleLinkClick('enroll')}
-              className={`rounded-full px-5 py-2.5 text-[13px] font-semibold tracking-wide text-white whitespace-nowrap shrink-0 transition-all duration-300 cursor-pointer ${
-                scrolled
-                  ? 'bg-[#D83F7D] shadow-[0_8px_22px_rgba(216,63,125,0.34)] hover:bg-[#351C2A]'
-                  : 'bg-[#351C2A] hover:bg-[#D83F7D]'
-              }`}
+              className="rounded-full bg-gradient-to-r from-[#FF4797] to-[#E2176D] px-3 py-1.5 text-[10.5px] min-[720px]:px-4 min-[720px]:py-2 min-[720px]:text-xs lg:px-5 lg:py-2.5 lg:text-[12.5px] font-semibold tracking-wide text-white whitespace-nowrap shrink-0 shadow-[0_8px_22px_rgba(240,30,118,0.38)] transition-all duration-300 hover:brightness-110 cursor-pointer"
             >
               Enroll Now
             </button>
@@ -121,17 +125,21 @@ export const Navbar: React.FC<NavbarProps> = ({ onNavigate, activeSection }) => 
               onClick={() => setMobileOpen((prev) => !prev)}
               aria-expanded={mobileOpen}
               aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
-              className="lg:hidden flex h-10 w-10 items-center justify-center rounded-full border border-[#351C2A]/15 bg-white/80 text-[#351C2A] transition-colors hover:bg-[#FCE7EF]"
+              className={`md:hidden flex h-11 w-11 items-center justify-center rounded-full border transition-colors ${
+                scrolled
+                  ? 'border-[#F3D5E1] bg-[#FFF5F8] text-[#260718] hover:bg-[#FCE7EF]'
+                  : 'border-white/25 bg-white/12 text-white hover:bg-white/20'
+              }`}
             >
-              {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+              {mobileOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
             </button>
           </div>
         </div>
       </header>
 
-      {/* Mobile Full-Screen Editorial Drawer */}
+      {/* Mobile Full-Screen Soft Rose Editorial Drawer */}
       <div
-        className={`fixed inset-0 z-40 lg:hidden transition-all duration-400 ${
+        className={`fixed inset-0 z-40 md:hidden transition-all duration-400 ${
           mobileOpen
             ? 'pointer-events-auto opacity-100'
             : 'pointer-events-none opacity-0'
@@ -139,15 +147,15 @@ export const Navbar: React.FC<NavbarProps> = ({ onNavigate, activeSection }) => 
         aria-hidden={!mobileOpen}
       >
         <div
-          className="absolute inset-0 bg-[#351C2A]/95 backdrop-blur-xl"
+          className="absolute inset-0 bg-[#FFF5F8]/98 backdrop-blur-xl"
           onClick={() => setMobileOpen(false)}
         />
-        <div className="relative flex h-full flex-col justify-between px-8 pt-28 pb-12 text-white">
+        <div className="relative flex h-full flex-col justify-between overflow-y-auto px-6 pt-24 pb-10 text-[#260718] sm:px-8 sm:pt-28">
           <div className="space-y-6">
-            <p className="text-xs font-medium tracking-[0.22em] text-[#D4AD79] uppercase">
+            <p className="text-xs font-semibold tracking-[0.22em] text-[#D81868] uppercase">
               OUJ — Online Beautician Academy
             </p>
-            <nav className="flex flex-col space-y-4">
+            <nav className="flex flex-col space-y-3">
               {NAV_LINKS.map((link, idx) => (
                 <a
                   key={link.id}
@@ -156,12 +164,12 @@ export const Navbar: React.FC<NavbarProps> = ({ onNavigate, activeSection }) => 
                     e.preventDefault();
                     handleLinkClick(link.id);
                   }}
-                  className="group flex items-baseline gap-4 border-b border-white/10 pb-3 transition-colors hover:border-[#F16B9B]"
+                  className="group flex min-h-[48px] items-baseline gap-4 border-b border-[#F3D5E1] pb-3 transition-colors hover:border-[#F01E76]"
                 >
-                  <span className="text-xs font-medium tabular-nums text-[#D4AD79]">
+                  <span className="text-xs font-semibold tabular-nums text-[#D81868]">
                     0{idx + 1}
                   </span>
-                  <span className="font-display text-2xl font-medium tracking-tight text-white group-hover:text-[#FCE7EF]">
+                  <span className="font-display text-2xl font-medium tracking-tight text-[#260718] group-hover:text-[#D81868]">
                     {link.label}
                   </span>
                 </a>
@@ -169,15 +177,15 @@ export const Navbar: React.FC<NavbarProps> = ({ onNavigate, activeSection }) => 
             </nav>
           </div>
 
-          <div className="space-y-5 pt-6">
+          <div className="space-y-4 pt-8">
             <button
               type="button"
               onClick={() => handleLinkClick('enroll')}
-              className="w-full rounded-full bg-[#E84D8A] py-4 text-sm font-semibold tracking-wider text-white uppercase shadow-lg transition-colors hover:bg-[#F16B9B]"
+              className="w-full rounded-full bg-gradient-to-r from-[#FF4797] to-[#E2176D] py-4 text-sm font-semibold tracking-wider text-white uppercase shadow-lg transition-all hover:brightness-110"
             >
               Start Your Journey
             </button>
-            <p className="text-center text-xs text-white/65">
+            <p className="text-center text-xs text-[#5E3B4D]">
               28 Structured Classes · Learn From Home · Certificate Eligibility
             </p>
           </div>

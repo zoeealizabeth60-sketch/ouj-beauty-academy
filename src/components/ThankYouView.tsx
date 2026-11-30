@@ -85,15 +85,15 @@ export const ThankYouView: React.FC<ThankYouViewProps> = ({
     const isFailed = channel.status === 'failed';
 
     return (
-      <div className="rounded-2xl border border-[#351C2A]/12 bg-white/90 p-6">
-        <div className="flex items-start justify-between gap-4">
-          <div className="flex items-center gap-3">
-            <div className="flex h-10 w-10 items-center justify-center rounded-full bg-[#FCE7EF] text-[#D83F7D]">
+      <div className="rounded-2xl border border-[#351C2A]/12 bg-white/90 p-5 sm:p-6">
+        <div className="flex flex-wrap items-start justify-between gap-3 sm:gap-4">
+          <div className="flex min-w-0 items-center gap-3">
+            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#FCE7EF] text-[#D83F7D]">
               {icon}
             </div>
-            <div>
+            <div className="min-w-0">
               <h3 className="text-sm font-semibold text-[#351C2A]">{title}</h3>
-              <p className="text-xs text-[#6D4E5E]">{targetValue}</p>
+              <p className="break-all text-xs text-[#6D4E5E]">{targetValue}</p>
             </div>
           </div>
 
@@ -142,7 +142,7 @@ export const ThankYouView: React.FC<ThankYouViewProps> = ({
   return (
     <div
       ref={containerRef}
-      className="relative min-h-screen overflow-hidden bg-gradient-to-b from-[#FFF5F8] via-[#FCE7EF]/60 to-white px-5 py-20 sm:px-8"
+      className="relative min-h-screen overflow-hidden bg-gradient-to-b from-[#FFF5F8] via-[#FCE7EF]/60 to-white px-4 py-12 sm:px-8 sm:py-20"
     >
       {/* Delicate luxury cosmetic vector flourish */}
       <div
@@ -151,49 +151,49 @@ export const ThankYouView: React.FC<ThankYouViewProps> = ({
       />
 
       <div className="relative mx-auto max-w-3xl">
-        <div className="ty-reveal mb-8 flex items-center justify-between border-b border-[#351C2A]/10 pb-5">
-          <span className="font-display text-2xl font-semibold tracking-[0.14em] text-[#351C2A]">
+        <div className="ty-reveal mb-8 flex items-center justify-between border-b border-[#F4DCE6] pb-5">
+          <span className="font-display text-2xl font-semibold tracking-[0.14em] text-[#2F1A24]">
             OUJ
           </span>
-          <span className="text-xs font-semibold tracking-[0.18em] text-[#D83F7D] uppercase">
+          <span className="text-xs font-semibold tracking-[0.18em] text-[#D8487E] uppercase">
             Inquiry Confirmed
           </span>
         </div>
 
         {/* Main Editorial Confirmation Card */}
-        <div className="ty-reveal rounded-[32px] border border-[#D4AD79]/40 bg-white/95 p-8 shadow-[0_30px_80px_rgba(53,28,42,0.09)] sm:p-12">
+        <div className="ty-reveal rounded-[24px] border border-[#F4DCE6] bg-white/95 p-5 shadow-[0_24px_64px_rgba(216,72,126,0.09)] sm:rounded-[32px] sm:p-12">
           <div className="mb-6 flex items-center gap-3">
-            <div className="flex h-12 w-12 items-center justify-center rounded-full border border-[#D4AD79]/50 bg-[#FFF5F8] text-[#D83F7D]">
+            <div className="flex h-12 w-12 items-center justify-center rounded-full border border-[#F4DCE6] bg-[#FDF2F6] text-[#DF5388]">
               <CheckCircle2 className="h-6 w-6" />
             </div>
             <div>
-              <p className="text-xs font-semibold tracking-[0.2em] text-[#D83F7D] uppercase">
+              <p className="text-xs font-semibold tracking-[0.2em] text-[#D8487E] uppercase">
                 Reference Number
               </p>
-              <p className="font-mono text-base font-semibold tabular-nums text-[#351C2A]">
+              <p className="font-mono text-base font-semibold tabular-nums text-[#2F1A24]">
                 {lead.referenceCode}
               </p>
             </div>
           </div>
 
-          <h1 className="font-display text-[clamp(2.2rem,4.5vw,3.5rem)] leading-[1.08] font-medium text-[#351C2A]">
+          <h1 className="font-display text-[clamp(2.2rem,4.5vw,3.5rem)] leading-[1.08] font-medium text-[#2F1A24]">
             You&apos;ve Taken the First Step!
           </h1>
 
-          <p className="mt-5 text-base leading-[1.7] text-[#5B3B4C] md:text-lg">
-            Thank you, <strong className="text-[#351C2A]">{lead.fullName}</strong>.
+          <p className="mt-5 text-base leading-[1.7] text-[#5C3D4C] md:text-lg">
+            Thank you, <strong className="text-[#2F1A24]">{lead.fullName}</strong>.
             Your inquiry has been successfully received and saved in our
             admissions system. We&apos;re excited to be part of your beauty
             learning journey.
           </p>
 
           {/* Persisted Inquiry Summary */}
-          <dl className="mt-8 grid grid-cols-1 gap-4 rounded-2xl bg-[#FFF5F8] p-6 sm:grid-cols-2">
+          <dl className="mt-8 grid grid-cols-1 gap-4 rounded-2xl border border-[#F4DCE6] bg-[#FDF2F6] p-6 sm:grid-cols-2">
             <div>
               <dt className="text-[11px] font-semibold tracking-[0.16em] text-[#6D4E5E] uppercase">
                 Preferred Learning Goal
               </dt>
-              <dd className="mt-1 text-sm font-medium text-[#351C2A]">
+              <dd className="mt-1 text-sm font-medium text-[#2F1A24]">
                 {lead.learningGoal}
               </dd>
             </div>
@@ -201,7 +201,7 @@ export const ThankYouView: React.FC<ThankYouViewProps> = ({
               <dt className="text-[11px] font-semibold tracking-[0.16em] text-[#6D4E5E] uppercase">
                 Submitted At
               </dt>
-              <dd className="mt-1 text-sm font-medium tabular-nums text-[#351C2A]">
+              <dd className="mt-1 text-sm font-medium tabular-nums text-[#2F1A24]">
                 {new Date(lead.createdAt).toLocaleString()}
               </dd>
             </div>
@@ -209,7 +209,7 @@ export const ThankYouView: React.FC<ThankYouViewProps> = ({
 
           {/* Honest Automated Communication Status */}
           <div className="mt-8 space-y-4">
-            <h2 className="text-xs font-semibold tracking-[0.2em] text-[#351C2A] uppercase">
+            <h2 className="text-xs font-semibold tracking-[0.2em] text-[#2F1A24] uppercase">
               Automated Communication Status
             </h2>
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
@@ -229,8 +229,8 @@ export const ThankYouView: React.FC<ThankYouViewProps> = ({
           </div>
 
           {hasRetryableFailure && (
-            <div className="mt-5 flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-[#D83F7D]/25 bg-[#FCE7EF]/60 px-5 py-4">
-              <p className="text-xs text-[#351C2A]">
+            <div className="mt-5 flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-[#F4DCE6] bg-[#FCEAF0]/70 px-5 py-4">
+              <p className="text-xs text-[#2F1A24]">
                 One of the automated notifications failed to send. You can retry
                 delivery now without resubmitting your details.
               </p>
@@ -238,7 +238,7 @@ export const ThankYouView: React.FC<ThankYouViewProps> = ({
                 type="button"
                 onClick={handleRetry}
                 disabled={retrying}
-                className="inline-flex items-center gap-2 rounded-full bg-[#351C2A] px-5 py-2.5 text-xs font-semibold tracking-wider text-white uppercase transition-colors hover:bg-[#D83F7D] disabled:opacity-60 cursor-pointer"
+                className="inline-flex items-center gap-2 rounded-full bg-[#DF5388] px-5 py-2.5 text-xs font-semibold tracking-wider text-white uppercase transition-colors hover:bg-[#C2366B] disabled:opacity-60 cursor-pointer"
               >
                 <RefreshCw
                   className={`h-3.5 w-3.5 ${retrying ? 'animate-spin' : ''}`}
@@ -249,16 +249,16 @@ export const ThankYouView: React.FC<ThankYouViewProps> = ({
           )}
 
           {retryFeedback && (
-            <p className="mt-3 text-xs font-medium text-[#D83F7D]">
+            <p className="mt-3 text-xs font-medium text-[#D8487E]">
               {retryFeedback}
             </p>
           )}
 
-          <div className="mt-9 flex flex-wrap items-center justify-between gap-4 border-t border-[#351C2A]/10 pt-7">
+          <div className="mt-9 flex flex-wrap items-center justify-between gap-4 border-t border-[#F4DCE6] pt-7">
             <button
               type="button"
               onClick={onReturnHome}
-              className="inline-flex items-center gap-2.5 rounded-full bg-[#351C2A] px-7 py-3.5 text-xs font-semibold tracking-[0.16em] text-white uppercase transition-colors hover:bg-[#D83F7D] cursor-pointer"
+              className="inline-flex items-center gap-2.5 rounded-full bg-[#DF5388] px-7 py-3.5 text-xs font-semibold tracking-[0.16em] text-white uppercase transition-colors hover:bg-[#C2366B] cursor-pointer"
             >
               <ArrowLeft className="h-4 w-4" />
               <span>Return to Website</span>
@@ -266,7 +266,7 @@ export const ThankYouView: React.FC<ThankYouViewProps> = ({
 
             <p className="text-xs text-[#6D4E5E]">
               Official WhatsApp Support:{' '}
-              <span className="font-semibold text-[#351C2A]">
+              <span className="font-semibold text-[#2F1A24]">
                 {officialWhatsAppNumber || 'Pending server configuration'}
               </span>
             </p>

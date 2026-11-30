@@ -70,7 +70,22 @@ export function App() {
     gsap.ticker.add(tickerCallback);
     gsap.ticker.lagSmoothing(0);
 
+    let refreshTimer: number | undefined;
+    const scheduleRefresh = () => {
+      if (refreshTimer) window.clearTimeout(refreshTimer);
+      refreshTimer = window.setTimeout(() => {
+        ScrollTrigger.refresh();
+      }, 120);
+    };
+
+    const resizeObserver = new ResizeObserver(scheduleRefresh);
+    resizeObserver.observe(document.body);
+    window.addEventListener('load', scheduleRefresh);
+
     return () => {
+      if (refreshTimer) window.clearTimeout(refreshTimer);
+      resizeObserver.disconnect();
+      window.removeEventListener('load', scheduleRefresh);
       gsap.ticker.remove(tickerCallback);
       lenis.destroy();
       lenisRef.current = null;

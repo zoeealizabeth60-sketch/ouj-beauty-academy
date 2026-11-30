@@ -67,17 +67,19 @@ export const CertificatePricingFaqFooter: React.FC<
     const mm = gsap.matchMedia();
     mm.add('(prefers-reduced-motion: no-preference)', () => {
       const ctx = gsap.context(() => {
-        // Course features: staggered upward reveal
+        // Course features: staggered upward reveal without CSS transition conflict
         gsap.from('.feature-card-reveal', {
-          y: 44,
+          y: 28,
           opacity: 0,
-          duration: 0.75,
-          stagger: 0.1,
+          duration: 0.65,
+          stagger: 0.08,
           ease: 'power3.out',
+          clearProps: 'transform,opacity',
           scrollTrigger: {
             trigger: '.features-grid-trigger',
-            start: 'top 84%',
-            toggleActions: 'play none none reverse',
+            start: 'top 96%',
+            fastScrollEnd: true,
+            once: true,
           },
         });
 
@@ -193,48 +195,47 @@ export const CertificatePricingFaqFooter: React.FC<
 
   return (
     <div ref={rootRef}>
-      {/* SECTION 21 & 22: COURSE FEATURES + INTERACTIVE CERTIFICATE PREVIEW (Crisp White Background) */}
-      <section className="bg-white py-24 md:py-32">
-        <div className="relative z-20 mx-auto max-w-[1320px] px-5 sm:px-8 lg:px-12">
+      {/* SECTION 21 & 22: COURSE FEATURES + INTERACTIVE CERTIFICATE PREVIEW (Blush Swirl Alternating Backdrop) */}
+      <section className="ouj-blush-swirl border-t border-[#F4DCE6] py-12 sm:py-16 md:py-18 lg:py-20">
+        <div className="relative z-20 mx-auto max-w-[1320px] px-4 sm:px-8 lg:px-12">
           {/* Course Features */}
-          <div className="features-grid-trigger mb-20 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="features-grid-trigger mb-10 grid grid-cols-1 gap-5 sm:mb-14 sm:grid-cols-2 md:grid-cols-4 md:gap-3 lg:gap-6">
             {COURSE_FEATURES.map((feat) => (
-              <div
-                key={feat.title}
-                className="feature-card-reveal rounded-2xl border border-[#351C2A]/10 bg-[#FFF5F8]/70 p-6 transition-colors hover:border-[#F16B9B]/50"
-              >
-                <div className="flex h-11 w-11 items-center justify-center rounded-full bg-white text-[#D83F7D] shadow-sm">
-                  {feat.icon}
+              <div key={feat.title} className="feature-card-reveal flex">
+                <div className="group flex w-full flex-col rounded-[24px] border border-[#F4DCE6] bg-white p-5 text-center shadow-[0_12px_32px_rgba(220,59,118,0.07)] transition-all duration-300 hover:-translate-y-1 hover:border-[#DF467D]/60 hover:shadow-[0_20px_48px_rgba(220,59,118,0.14)] md:p-4 lg:p-7">
+                  <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-gradient-to-br from-[#FA84AF] via-[#EE518A] to-[#D83B74] text-white shadow-[0_10px_24px_rgba(220,59,118,0.28)] transition-transform duration-300 group-hover:scale-105 lg:h-14 lg:w-14">
+                    {feat.icon}
+                  </div>
+                  <h3 className="mt-4 font-display text-base font-medium text-[#2F1A24] lg:mt-5 lg:text-xl">
+                    {feat.title}
+                  </h3>
+                  <p className="mt-2 text-[11.5px] leading-relaxed text-[#5C3D4C] lg:text-sm">
+                    {feat.description}
+                  </p>
                 </div>
-                <h3 className="mt-5 font-display text-xl font-medium text-[#351C2A]">
-                  {feat.title}
-                </h3>
-                <p className="mt-2 text-sm leading-relaxed text-[#5B3B4C]">
-                  {feat.description}
-                </p>
               </div>
             ))}
           </div>
 
           {/* Interactive Certificate Preview */}
-          <div className="cert-box-trigger grid grid-cols-1 items-center gap-12 rounded-[32px] border border-[#351C2A]/10 bg-[#FFF5F8] p-7 sm:p-10 lg:grid-cols-12 lg:p-14">
-            <div className="cert-left-reveal lg:col-span-5">
-              <p className="text-xs font-semibold tracking-[0.24em] text-[#D83F7D] uppercase">
+          <div className="cert-box-trigger grid grid-cols-1 items-center gap-8 rounded-[24px] border border-[#F4DCE6] bg-white p-5 shadow-[0_18px_50px_rgba(216,72,126,0.08)] sm:rounded-[32px] sm:p-6 md:grid-cols-12 md:gap-6 lg:gap-12 lg:p-14">
+            <div className="cert-left-reveal md:col-span-5">
+              <p className="text-xs font-semibold tracking-[0.24em] text-[#D81868] uppercase">
                 Certificate Design Preview
               </p>
-              <h2 className="mt-3 font-display text-[clamp(1.9rem,3.2vw,2.8rem)] leading-[1.1] font-medium text-[#351C2A]">
+              <h2 className="mt-3 font-display text-[clamp(1.8rem,3.2vw,2.8rem)] leading-[1.1] font-medium text-[#260718]">
                 Preview Your Name on the OUJ Certificate
               </h2>
-              <p className="mt-4 text-sm leading-relaxed text-[#5B3B4C]">
+              <p className="mt-4 text-sm leading-relaxed text-[#5E3B4D]">
                 Type your name below to preview how the OUJ certificate layout
                 displays graduate names once course completion requirements are
                 met.
               </p>
 
-              <div className="mt-7">
+              <div className="mt-6 sm:mt-7">
                 <label
                   htmlFor="ouj-cert-name"
-                  className="mb-2 block text-xs font-semibold tracking-[0.16em] text-[#351C2A] uppercase"
+                  className="mb-2 block text-xs font-semibold tracking-[0.16em] text-[#260718] uppercase"
                 >
                   Enter Your Name
                 </label>
@@ -245,55 +246,55 @@ export const CertificatePricingFaqFooter: React.FC<
                   value={certificateName}
                   onChange={(e) => setCertificateName(e.target.value)}
                   placeholder="Type your full name..."
-                  className="w-full rounded-xl border border-[#351C2A]/20 bg-white px-4 py-3.5 text-sm font-medium text-[#351C2A] placeholder-[#A78B98] focus:border-[#D83F7D] focus:outline-none"
+                  className="w-full rounded-xl border border-[#F4DCE6] bg-white px-4 py-3.5 text-base font-medium text-[#260718] placeholder-[#A78B98] focus:border-[#F01E76] focus:outline-none sm:text-sm"
                 />
               </div>
 
-              <p className="mt-4 text-[11px] font-semibold tracking-[0.14em] text-[#6D4E5E] uppercase">
+              <p className="mt-4 text-[11px] font-semibold tracking-[0.14em] text-[#5E3B4D] uppercase">
                 DESIGN PREVIEW — NOT AN OFFICIALLY ISSUED CERTIFICATE.
               </p>
             </div>
 
             {/* Ivory & Champagne Gold Certificate Canvas */}
-            <div className="cert-right-reveal lg:col-span-7">
-              <div className="relative rounded-2xl bg-[#FCF8F2] p-4 shadow-[0_24px_60px_rgba(53,28,42,0.12)] sm:p-6">
-                <div className="border-2 border-[#D4AD79] p-2">
-                  <div className="border border-[#D4AD79]/55 px-6 py-10 text-center sm:px-12 sm:py-14">
-                    <p className="text-[10px] font-semibold tracking-[0.32em] text-[#6D4E5E] uppercase">
+            <div className="cert-right-reveal md:col-span-7">
+              <div className="relative rounded-2xl bg-[#FCF8F2] p-3 shadow-[0_24px_60px_rgba(47,26,36,0.1)] sm:p-4 lg:p-6">
+                <div className="border-2 border-[#D4AD79] p-1.5 sm:p-2">
+                  <div className="border border-[#D4AD79]/55 px-4 py-7 text-center sm:px-6 sm:py-9 lg:px-12 lg:py-14">
+                    <p className="text-[10px] font-semibold tracking-[0.22em] text-[#5E3B4D] uppercase lg:tracking-[0.32em]">
                       OUJ — Online Beautician Academy
                     </p>
-                    <p className="mt-3 font-display text-xs tracking-[0.22em] text-[#D83F7D] uppercase">
+                    <p className="mt-3 font-display text-xs tracking-[0.16em] text-[#D81868] uppercase lg:tracking-[0.22em]">
                       Certificate of Completion Preview
                     </p>
 
-                    <p className="mt-7 text-xs tracking-widest text-[#6D4E5E] uppercase">
+                    <p className="mt-6 text-xs tracking-widest text-[#5E3B4D] uppercase sm:mt-7">
                       This certifies that
                     </p>
 
-                    <p className="mt-3 min-h-[2.75rem] border-b border-[#D4AD79]/60 pb-2 font-display text-[clamp(1.65rem,3.2vw,2.6rem)] font-medium italic text-[#351C2A]">
+                    <p className="mt-3 min-h-[2.5rem] break-words border-b border-[#D4AD79]/60 pb-2 font-display text-[clamp(1.35rem,3.4vw,2.6rem)] font-medium italic text-[#260718]">
                       {displayName}
                     </p>
 
-                    <p className="mx-auto mt-5 max-w-md text-xs leading-relaxed text-[#5B3B4C]">
+                    <p className="mx-auto mt-5 max-w-md text-xs leading-relaxed text-[#5E3B4D]">
                       Has fulfilled the structured 28-class curriculum in
                       Beauty Foundations, Base &amp; Complexion, Eye Artistry,
                       Bridal &amp; Soft Glam, and Professional Practice.
                     </p>
 
-                    <div className="mt-9 flex flex-wrap items-end justify-between gap-6 border-t border-[#D4AD79]/35 pt-6 text-left text-[11px] text-[#6D4E5E]">
+                    <div className="mt-7 grid grid-cols-1 items-center gap-4 border-t border-[#D4AD79]/35 pt-6 text-center text-[11px] text-[#5E3B4D] sm:mt-8 sm:grid-cols-3 sm:gap-3 sm:text-left lg:mt-9 lg:gap-6">
                       <div>
-                        <span className="block font-display text-sm italic text-[#351C2A]">
+                        <span className="block font-display text-sm italic text-[#260718]">
                           OUJ Academy Faculty
                         </span>
                         <span>Academic Oversight</span>
                       </div>
 
-                      <div className="flex h-12 w-12 items-center justify-center rounded-full border border-[#D4AD79] text-[#D4AD79]">
+                      <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full border border-[#D4AD79] text-[#D4AD79]">
                         <Award className="h-5 w-5" />
                       </div>
 
-                      <div className="text-right">
-                        <span className="block font-semibold tracking-wider text-[#351C2A] uppercase">
+                      <div className="sm:text-right">
+                        <span className="block font-semibold tracking-wider text-[#260718] uppercase">
                           Design Preview
                         </span>
                         <span>Not Officially Issued</span>
@@ -307,66 +308,85 @@ export const CertificatePricingFaqFooter: React.FC<
         </div>
       </section>
 
-      {/* SECTION 23: PRICING SECTION (Deep Plum Contrast) */}
+      {/* SECTION 23: PRICING SECTION (Picture 2 Cinematic Dark Plum Backdrop + Hot-Pink Tuition Highlight Card) */}
       <section
         id="pricing"
-        className="relative z-20 overflow-hidden bg-[#351C2A] py-24 text-white md:py-32"
+        className="relative z-20 overflow-hidden bg-gradient-to-br from-[#2B0719] via-[#1C0411] to-[#11020A] py-16 text-white sm:py-24 md:py-32"
       >
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute top-1/2 left-1/2 h-[540px] w-[540px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#E84D8A]/15 blur-[130px]"
+          className="pointer-events-none absolute top-1/2 left-1/2 h-[540px] w-[540px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#F01E76]/22 blur-[130px]"
         />
-        <div className="relative mx-auto max-w-[1120px] px-5 sm:px-8">
-          <div className="grid grid-cols-1 items-center gap-10 rounded-[32px] border border-[#D4AD79]/35 bg-white/[0.04] p-8 backdrop-blur-md sm:p-12 lg:grid-cols-12">
-            <div className="pricing-left-reveal lg:col-span-7">
-              <p className="text-xs font-semibold tracking-[0.24em] text-[#D4AD79] uppercase">
+        <div className="relative mx-auto max-w-[1160px] px-4 sm:px-8">
+          <div className="mb-8 flex flex-col justify-between gap-4 sm:mb-10 sm:flex-row sm:items-end">
+            <div>
+              <p className="text-xs font-semibold tracking-[0.24em] text-[#FF69AA] uppercase">
                 Course Investment
               </p>
-              <h2 className="mt-3 font-display text-[clamp(2.1rem,3.6vw,3.1rem)] leading-[1.08] font-medium text-white">
-                Complete Online Beautician Course
+              <h2 className="mt-2 font-display text-[clamp(1.9rem,3.6vw,3.2rem)] leading-[1.08] font-medium text-white">
+                Complete Program{' '}
+                <span className="italic text-[#FF3C91]">Enrollment</span>
               </h2>
-              <p className="mt-4 max-w-lg text-sm leading-relaxed text-white/78">
-                One transparent tuition fee gives you structured access to the
-                entire 28-class learning path from home.
-              </p>
+            </div>
+            <p className="text-sm font-medium text-white/75">
+              One transparent tuition fee for the full 28-class syllabus
+            </p>
+          </div>
 
-              <ul className="mt-8 grid grid-cols-1 gap-3.5 text-sm text-white/90 sm:grid-cols-2">
-                {[
-                  '28 structured online classes',
-                  '6 progressive beauty modules',
-                  'Online access from home',
-                  'Brush & product checklist',
-                  'Learning community access',
-                  'Certificate eligibility upon completion',
-                ].map((feature) => (
-                  <li key={feature} className="flex items-center gap-2.5">
-                    <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#E84D8A]/25 text-[#FCE7EF]">
-                      <Check className="h-3.5 w-3.5" />
-                    </span>
-                    <span>{feature}</span>
-                  </li>
-                ))}
-              </ul>
+          <div className="grid grid-cols-1 items-stretch gap-6 rounded-[24px] border border-white/15 bg-white p-5 text-[#260718] shadow-[0_30px_80px_rgba(0,0,0,0.45)] sm:rounded-[32px] sm:p-6 md:grid-cols-12 md:gap-6 lg:gap-8 lg:p-10">
+            {/* Left Details & Syllabus Inclusions */}
+            <div className="pricing-left-reveal flex flex-col justify-between md:col-span-7">
+              <div>
+                <h3 className="font-display text-2xl font-medium text-[#260718] lg:text-3xl">
+                  Complete Online Beautician Course
+                </h3>
+                <p className="mt-3 max-w-lg text-sm leading-relaxed text-[#5E3B4D]">
+                  Structured access to all six progressive modules from home —
+                  covering skin care preparation, base color theory, soft glam,
+                  bridal looks, hygiene, and home studio guidance.
+                </p>
+
+                <ul className="mt-7 grid grid-cols-1 gap-3 text-xs text-[#260718] sm:grid-cols-2 lg:gap-3.5 lg:text-sm">
+                  {[
+                    '28 structured online classes',
+                    '6 progressive beauty modules',
+                    'Online access from home',
+                    'Brush & product checklist',
+                    'Learning community access',
+                    'Certificate eligibility upon completion',
+                  ].map((feature) => (
+                    <li key={feature} className="flex items-center gap-2.5">
+                      <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#FCE7F0] text-[#D81868]">
+                        <Check className="h-3.5 w-3.5" />
+                      </span>
+                      <span>{feature}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
             </div>
 
-            <div className="pricing-card-reveal rounded-2xl border border-white/15 bg-white p-8 text-[#351C2A] lg:col-span-5">
-              <p className="text-xs font-semibold tracking-[0.2em] text-[#D83F7D] uppercase">
-                Full Program Fee
-              </p>
-              <div className="mt-3 flex items-baseline gap-2">
-                <span className="font-display text-4xl font-semibold tabular-nums text-[#351C2A] sm:text-5xl">
-                  PKR 14,999
-                </span>
+            {/* Right Vibrant Hot-Pink Tuition Panel */}
+            <div className="pricing-card-reveal flex flex-col justify-between rounded-2xl bg-gradient-to-br from-[#FF549D] via-[#EE267A] to-[#D61466] p-6 text-white shadow-[0_20px_48px_rgba(238,38,122,0.34)] md:p-5 lg:p-7 md:col-span-5">
+              <div>
+                <p className="text-xs font-semibold tracking-[0.2em] text-white/90 uppercase">
+                  Full Program Fee
+                </p>
+                <div className="mt-3 flex items-baseline gap-2">
+                  <span className="font-display text-3xl font-semibold tabular-nums whitespace-nowrap text-white md:text-[1.75rem] min-[740px]:text-[2.15rem] lg:text-5xl">
+                    PKR 14,999
+                  </span>
+                </div>
+                <p className="mt-3 text-xs leading-relaxed text-white/90">
+                  Submit your enrollment inquiry to receive confirmed payment
+                  instructions and onboarding support from our team.
+                </p>
               </div>
-              <p className="mt-3 text-xs leading-relaxed text-[#5B3B4C]">
-                Submit your enrollment inquiry to receive confirmed payment
-                instructions and onboarding support from our team.
-              </p>
 
               <button
                 type="button"
                 onClick={onEnrollClick}
-                className="mt-7 flex w-full items-center justify-center gap-2.5 rounded-full bg-[#D83F7D] px-6 py-4 text-xs font-semibold tracking-[0.18em] text-white uppercase shadow-[0_14px_30px_rgba(216,63,125,0.3)] transition-colors hover:bg-[#351C2A] cursor-pointer"
+                className="mt-7 flex w-full items-center justify-center gap-2.5 rounded-full bg-white px-5 py-3.5 text-xs font-bold tracking-[0.16em] text-[#D81868] uppercase shadow-[0_14px_30px_rgba(38,7,24,0.22)] transition-all hover:bg-[#FFF5F8] hover:scale-[1.01] lg:px-6 lg:py-4 cursor-pointer whitespace-nowrap"
               >
                 <span>Enroll Now</span>
                 <ArrowRight className="h-4 w-4" />
@@ -376,14 +396,14 @@ export const CertificatePricingFaqFooter: React.FC<
         </div>
       </section>
 
-      {/* SECTION 24: FAQ SECTION (Light Rose Background) */}
-      <section id="faqs" className="bg-[#FCE7EF]/60 py-24 md:py-32">
-        <div className="relative z-20 mx-auto max-w-[920px] px-5 sm:px-8">
-          <div className="mb-12 text-center">
-            <p className="faq-heading-reveal text-xs font-semibold tracking-[0.24em] text-[#D83F7D] uppercase">
+      {/* SECTION 24: FAQ SECTION (Picture 3 Blush Swirl Elegance) */}
+      <section id="faqs" className="ouj-blush-swirl py-16 sm:py-24 md:py-32">
+        <div className="relative z-20 mx-auto max-w-[920px] px-4 sm:px-8">
+          <div className="mb-10 text-center sm:mb-12">
+            <p className="faq-heading-reveal text-xs font-semibold tracking-[0.24em] text-[#D81868] uppercase">
               Questions &amp; Clarity
             </p>
-            <h2 className="faq-heading-reveal mt-3 font-display text-[clamp(2rem,3.6vw,3rem)] font-medium text-[#351C2A]">
+            <h2 className="faq-heading-reveal mt-3 font-display text-[clamp(1.9rem,3.6vw,3rem)] font-medium text-[#260718]">
               Frequently Asked Questions
             </h2>
           </div>
@@ -394,7 +414,7 @@ export const CertificatePricingFaqFooter: React.FC<
               return (
                 <div
                   key={faq.id}
-                  className="faq-item-reveal overflow-hidden rounded-2xl border border-[#351C2A]/12 bg-white"
+                  className="faq-item-reveal overflow-hidden rounded-2xl border border-[#F4DCE6] bg-white shadow-[0_6px_20px_rgba(38,7,24,0.05)]"
                 >
                   <button
                     type="button"
@@ -403,19 +423,19 @@ export const CertificatePricingFaqFooter: React.FC<
                       setOpenFaqId(isOpen ? null : faq.id);
                       setTimeout(() => ScrollTrigger.refresh(), 60);
                     }}
-                    className="flex w-full items-center justify-between gap-4 px-6 py-5 text-left cursor-pointer"
+                    className="flex w-full items-center justify-between gap-3 px-4 py-4 text-left sm:gap-4 sm:px-6 sm:py-5 cursor-pointer"
                   >
-                    <span className="font-display text-lg font-medium text-[#351C2A] sm:text-xl">
+                    <span className="font-display text-base font-medium text-[#260718] sm:text-xl">
                       {faq.question}
                     </span>
                     <ChevronDown
-                      className={`h-5 w-5 shrink-0 text-[#D83F7D] transition-transform duration-300 ${
+                      className={`h-5 w-5 shrink-0 text-[#F01E76] transition-transform duration-300 ${
                         isOpen ? 'rotate-180' : ''
                       }`}
                     />
                   </button>
                   {isOpen && (
-                    <div className="border-t border-[#351C2A]/10 px-6 py-4 text-sm leading-relaxed text-[#5B3B4C]">
+                    <div className="border-t border-[#F4DCE6] bg-[#FFF8FA] px-4 py-4 text-sm leading-relaxed text-[#5E3B4D] sm:px-6">
                       {faq.answer}
                     </div>
                   )}
@@ -426,28 +446,31 @@ export const CertificatePricingFaqFooter: React.FC<
         </div>
       </section>
 
-      {/* SECTION 25: FINAL CINEMATIC CTA (Soft Blush Framing Deep Plum Campaign Card) */}
-      <section className="final-cta-trigger overflow-hidden bg-[#FFF5F8] py-24 md:py-32">
-        <div className="relative z-20 mx-auto max-w-[1320px] px-5 sm:px-8 lg:px-12">
-          <div className="relative grid grid-cols-1 items-center gap-10 overflow-hidden rounded-[36px] border border-[#D4AD79]/40 bg-[#351C2A] px-7 py-14 text-white sm:px-12 lg:grid-cols-12 lg:py-0">
-            <div className="relative z-10 lg:col-span-7 lg:py-20">
-              <p className="final-cta-copy text-xs font-semibold tracking-[0.26em] text-[#D4AD79] uppercase">
+      {/* SECTION 25: FINAL CINEMATIC CTA (Picture 1 Luminous Pink Promotional Spotlight) */}
+      <section className="final-cta-trigger overflow-hidden bg-gradient-to-br from-[#FF6CB0] via-[#F02A7E] to-[#DC166B] py-16 text-white sm:py-20 md:py-24">
+        <div className="relative z-20 mx-auto max-w-[1320px] px-4 sm:px-8 lg:px-12">
+          <div className="relative grid grid-cols-1 items-center gap-8 overflow-hidden rounded-[26px] bg-white px-5 pt-8 pb-0 text-[#260718] shadow-[0_28px_72px_rgba(88,6,40,0.3)] sm:rounded-[36px] sm:px-7 sm:pt-10 md:grid-cols-12 md:gap-6 md:py-0 lg:gap-10 lg:px-12">
+            <div className="relative z-10 md:col-span-7 md:py-10 lg:py-16">
+              <p className="final-cta-copy text-xs font-semibold tracking-[0.26em] text-[#D81868] uppercase">
                 Begin With OUJ
               </p>
-              <h2 className="final-cta-copy mt-4 font-display text-[clamp(2.2rem,4.2vw,3.8rem)] leading-[1.05] font-medium tracking-wide text-white">
-                Your Passion for Beauty Deserves a Beginning.
+              <h2 className="final-cta-copy mt-4 font-display text-[clamp(1.9rem,3.8vw,3.6rem)] leading-[1.06] font-medium tracking-wide text-[#260718]">
+                Your Passion for Beauty{' '}
+                <span className="italic text-[#F01E76]">
+                  Deserves a Beginning.
+                </span>
               </h2>
-              <p className="final-cta-copy mt-5 max-w-xl text-base leading-relaxed text-white/80">
+              <p className="final-cta-copy mt-4 max-w-xl text-[15px] leading-relaxed text-[#5E3B4D] sm:mt-5 sm:text-base">
                 Take your first step into structured beauty education today.
                 Share your enrollment inquiry and let our team guide you
                 forward.
               </p>
 
-              <div className="final-cta-copy mt-9 flex flex-wrap items-center gap-4">
+              <div className="final-cta-copy mt-7 flex flex-col items-stretch gap-3 sm:mt-9 sm:flex-row sm:flex-wrap sm:items-center md:flex-nowrap md:gap-2 lg:gap-4">
                 <button
                   type="button"
                   onClick={onEnrollClick}
-                  className="inline-flex items-center gap-2.5 rounded-full bg-[#E84D8A] px-8 py-4 text-xs font-semibold tracking-[0.18em] text-white uppercase shadow-[0_14px_34px_rgba(232,77,138,0.4)] transition-colors hover:bg-[#F16B9B] cursor-pointer whitespace-nowrap"
+                  className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#FF4797] to-[#E2176D] px-7 py-4 text-xs font-bold tracking-[0.14em] text-white uppercase shadow-[0_14px_30px_rgba(240,30,118,0.36)] transition-all hover:brightness-110 sm:w-auto md:px-4 md:py-3 md:text-[10.5px] min-[740px]:px-5 min-[740px]:py-3.5 min-[740px]:text-[11px] lg:gap-2.5 lg:px-8 lg:py-4 lg:text-xs lg:tracking-[0.16em] cursor-pointer whitespace-nowrap shrink-0"
                 >
                   <span>Enroll Now</span>
                   <ArrowRight className="h-4 w-4" />
@@ -455,22 +478,22 @@ export const CertificatePricingFaqFooter: React.FC<
                 <button
                   type="button"
                   onClick={onExploreCurriculum}
-                  className="rounded-full border border-white/30 px-7 py-4 text-xs font-semibold tracking-[0.18em] text-white uppercase transition-colors hover:border-[#D4AD79] hover:text-[#FCE7EF] cursor-pointer whitespace-nowrap"
+                  className="w-full rounded-full border border-[#F4DCE6] bg-[#FFF8FA] px-6 py-4 text-center text-xs font-semibold tracking-[0.14em] text-[#260718] uppercase transition-colors hover:border-[#F01E76] hover:text-[#D81868] sm:w-auto md:px-4 md:py-3 md:text-[10.5px] min-[740px]:px-5 min-[740px]:py-3.5 min-[740px]:text-[11px] lg:px-7 lg:py-4 lg:text-xs lg:tracking-[0.16em] cursor-pointer whitespace-nowrap shrink-0"
                 >
                   Explore the Curriculum
                 </button>
               </div>
             </div>
 
-            <div className="final-cta-artist relative flex items-end justify-center lg:col-span-5 lg:h-full">
+            <div className="final-cta-artist relative flex items-end justify-center md:col-span-5 md:h-full">
               <div
                 aria-hidden="true"
-                className="absolute bottom-0 h-80 w-80 rounded-full bg-[#F16B9B]/25 blur-3xl"
+                className="absolute bottom-2 h-56 w-56 rounded-full bg-gradient-to-br from-[#FF84BA] to-[#F01E76]/75 blur-2xl sm:h-72 sm:w-72"
               />
               <img
                 src={ASSETS.makeupArtistPng}
                 alt="OUJ beauty artist portrait"
-                className="relative z-10 max-h-[460px] w-auto object-contain object-bottom"
+                className="relative z-10 max-h-[300px] w-auto object-contain object-bottom drop-shadow-[0_18px_32px_rgba(38,7,24,0.22)] sm:max-h-[360px] lg:max-h-[430px]"
                 loading="lazy"
                 referrerPolicy="no-referrer"
               />
@@ -479,15 +502,15 @@ export const CertificatePricingFaqFooter: React.FC<
         </div>
       </section>
 
-      {/* SECTION 26: FOOTER */}
-      <footer className="relative z-20 border-t border-[#D4AD79]/30 bg-[#351C2A] pt-16 pb-10 text-white">
+      {/* SECTION 26: FOOTER (Picture 3 Sleek Dark Luxury Espresso-Plum Editorial Footer) */}
+      <footer className="relative z-20 border-t border-white/15 bg-[#1B0410] pt-16 pb-10 text-white">
         <div className="mx-auto max-w-[1320px] px-5 sm:px-8 lg:px-12">
-          <div className="grid grid-cols-1 gap-10 border-b border-white/12 pb-12 md:grid-cols-12">
+          <div className="grid grid-cols-1 gap-10 border-b border-white/15 pb-12 md:grid-cols-12">
             <div className="md:col-span-5">
-              <span className="font-display text-3xl font-semibold tracking-[0.14em] text-white">
+              <span className="font-display text-3xl font-normal tracking-[0.26em] text-white">
                 OUJ
               </span>
-              <p className="mt-1 text-xs tracking-[0.2em] text-[#D4AD79] uppercase">
+              <p className="mt-1.5 text-xs tracking-[0.2em] text-[#FF69AA] uppercase">
                 Online Beautician Academy
               </p>
               <p className="mt-4 max-w-sm text-sm leading-relaxed text-white/75">
@@ -497,32 +520,32 @@ export const CertificatePricingFaqFooter: React.FC<
             </div>
 
             <div className="md:col-span-3">
-              <h3 className="text-xs font-semibold tracking-[0.2em] text-[#D4AD79] uppercase">
+              <h3 className="text-xs font-semibold tracking-[0.2em] text-[#FF69AA] uppercase">
                 Navigation
               </h3>
-              <ul className="mt-4 space-y-2.5 text-sm text-white/80">
+              <ul className="mt-4 space-y-2.5 text-sm text-white/85">
                 <li>
-                  <a href="#home" className="hover:text-[#FCE7EF]">
+                  <a href="#home" className="hover:text-[#FF78B4]">
                     Home
                   </a>
                 </li>
                 <li>
-                  <a href="#about" className="hover:text-[#FCE7EF]">
+                  <a href="#about" className="hover:text-[#FF78B4]">
                     About Academy
                   </a>
                 </li>
                 <li>
-                  <a href="#curriculum" className="hover:text-[#FCE7EF]">
+                  <a href="#curriculum" className="hover:text-[#FF78B4]">
                     28-Class Curriculum
                   </a>
                 </li>
                 <li>
-                  <a href="#portfolio" className="hover:text-[#FCE7EF]">
+                  <a href="#portfolio" className="hover:text-[#FF78B4]">
                     Beauty Lookbook
                   </a>
                 </li>
                 <li>
-                  <a href="#enroll" className="hover:text-[#FCE7EF]">
+                  <a href="#enroll" className="hover:text-[#FF78B4]">
                     Enrollment Inquiry
                   </a>
                 </li>
@@ -530,19 +553,21 @@ export const CertificatePricingFaqFooter: React.FC<
             </div>
 
             <div className="md:col-span-4">
-              <h3 className="text-xs font-semibold tracking-[0.2em] text-[#D4AD79] uppercase">
+              <h3 className="text-xs font-semibold tracking-[0.2em] text-[#FF69AA] uppercase">
                 Official Contact &amp; Community
               </h3>
-              <ul className="mt-4 space-y-2.5 text-sm text-white/80">
+              <ul className="mt-4 space-y-2.5 text-sm text-white/85">
                 <li>
                   WhatsApp:{' '}
-                  <span className="text-white">
+                  <span className="font-medium text-white">
                     {officialWhatsApp || '[OFFICIAL WHATSAPP BUSINESS NUMBER]'}
                   </span>
                 </li>
                 <li>
                   Email:{' '}
-                  <span className="text-white">admissions@oujacademy.com</span>
+                  <span className="font-medium text-white">
+                    admissions@oujacademy.com
+                  </span>
                 </li>
                 <li>Community: [Official OUJ Student Community Link]</li>
                 <li>Social: [Official Instagram / YouTube / Facebook Links]</li>
@@ -550,7 +575,7 @@ export const CertificatePricingFaqFooter: React.FC<
             </div>
           </div>
 
-          <div className="mt-8 flex flex-col items-start justify-between gap-4 text-xs text-white/60 sm:flex-row sm:items-center">
+          <div className="mt-8 flex flex-col items-start justify-between gap-4 text-xs text-white/70 sm:flex-row sm:items-center">
             <p>
               &copy; {new Date().getFullYear()} OUJ — Online Beautician Academy.
               All rights reserved.
@@ -587,14 +612,14 @@ export const CertificatePricingFaqFooter: React.FC<
         <div
           role="dialog"
           aria-modal="true"
-          className="fixed inset-0 z-50 flex items-center justify-center bg-[#351C2A]/75 p-4 backdrop-blur-sm"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-[#2F1A24]/60 p-4 backdrop-blur-sm"
           onClick={() => setLegalModal(null)}
         >
           <div
-            className="max-w-lg rounded-3xl border border-[#D4AD79]/40 bg-white p-7 text-[#351C2A] shadow-2xl"
+            className="max-h-[85vh] w-full max-w-lg overflow-y-auto rounded-3xl border border-[#F4DCE6] bg-white p-5 text-[#260718] shadow-2xl sm:p-7"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="flex items-center justify-between border-b border-[#351C2A]/10 pb-4">
+            <div className="flex items-center justify-between border-b border-[#F4DCE6] pb-4">
               <h3 className="font-display text-2xl font-medium">
                 {legalModal === 'privacy'
                   ? 'Privacy Policy'
@@ -606,12 +631,12 @@ export const CertificatePricingFaqFooter: React.FC<
                 type="button"
                 aria-label="Close modal"
                 onClick={() => setLegalModal(null)}
-                className="rounded-full p-1.5 text-[#5B3B4C] hover:bg-[#FCE7EF]"
+                className="flex h-10 w-10 items-center justify-center rounded-full text-[#5E3B4D] hover:bg-[#FCEAF0]"
               >
                 <X className="h-5 w-5" />
               </button>
             </div>
-            <div className="mt-4 space-y-3 text-sm leading-relaxed text-[#5B3B4C]">
+            <div className="mt-4 space-y-3 text-sm leading-relaxed text-[#5C3D4C]">
               {legalModal === 'privacy' && (
                 <p>
                   Personal information submitted through the OUJ enrollment

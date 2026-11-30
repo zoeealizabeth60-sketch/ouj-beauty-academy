@@ -40,6 +40,17 @@ export interface FaqItem {
   answer: string;
 }
 
+export interface StudentTestimonial {
+  id: string;
+  name: string;
+  initials: string;
+  location: string;
+  track: 'Beginners' | 'Homemakers' | 'Bridal & Freelance';
+  moduleHighlight: string;
+  quote: string;
+  outcome: string;
+}
+
 export const ASSETS = {
   makeupArtistPng: '/assets/aistudio/Confident_Makeup_Artist_with_Brushes_f69f151d.png',
   luxuryCosmeticsPink: '/assets/aistudio/MP9APdgqgH1rtfYyCl4juY1JFP2htC_wUGNKxA_Ll0xKcDDgDmnarZ8lkhemMz2y9VPCFZZRE2uIds1epDJ-Jaj9gjpFD8yL2ActeQBg0hV4-yuIfYOFITcfQsh20oiKtWCl1zc7TLpKJ10aMH1itW3wg4JbeP92bP72T1ArusyEYh2Fc_glUnNSMmsjATaA_65e50d93.jfif',
@@ -84,7 +95,7 @@ export const SKILL_AREAS: SkillArea[] = [
     image: ASSETS.studioVanityBrushes,
     imageAlt: 'Makeup artist selecting a brush over organized skincare and foundation vanity',
     details: ['Skin-type diagnostics', 'Barrier hydration', 'Primer pairing'],
-    spanClass: 'lg:col-span-6',
+    spanClass: 'md:col-span-6',
     layout: 'stacked',
     imageAspectClass: 'aspect-[16/10]',
   },
@@ -98,7 +109,7 @@ export const SKILL_AREAS: SkillArea[] = [
     image: ASSETS.floatingCosmeticsPowder,
     imageAlt: 'Floating luxury foundation bottle, setting powder jars, cream blush, and lip color',
     details: ['Undertone matching', 'Color correction', 'Powder setting'],
-    spanClass: 'lg:col-span-6',
+    spanClass: 'md:col-span-6',
     layout: 'stacked',
     imageAspectClass: 'aspect-[16/10]',
   },
@@ -112,7 +123,7 @@ export const SKILL_AREAS: SkillArea[] = [
     image: ASSETS.redBridalPortrait,
     imageAlt: 'Traditional Pakistani bride in crimson and gold jewelry with luminous makeup',
     details: ['Bridal longevity', 'Soft glam balance', 'Lip definition'],
-    spanClass: 'lg:col-span-6',
+    spanClass: 'md:col-span-6',
     layout: 'split',
     imageAspectClass: 'aspect-[3/4]',
   },
@@ -126,7 +137,7 @@ export const SKILL_AREAS: SkillArea[] = [
     image: ASSETS.shimmerEyeBride,
     imageAlt: 'Close-up of soft shimmer eye makeup blending and lashes',
     details: ['Eye shape mapping', 'Gradient blending', 'Brow framing'],
-    spanClass: 'lg:col-span-6',
+    spanClass: 'md:col-span-6',
     layout: 'split',
     imageAspectClass: 'aspect-[3/4]',
   },
@@ -140,7 +151,7 @@ export const SKILL_AREAS: SkillArea[] = [
     image: ASSETS.artistApplyingBlush,
     imageAlt: 'Makeup artist applying blush carefully to bridal client',
     details: ['Tool sanitation', 'Kit hygiene', 'Client intake'],
-    spanClass: 'lg:col-span-6',
+    spanClass: 'md:col-span-6',
     layout: 'split',
     imageAspectClass: 'aspect-[3/4]',
   },
@@ -154,7 +165,7 @@ export const SKILL_AREAS: SkillArea[] = [
     image: ASSETS.silverEmeraldGlam,
     imageAlt: 'Makeup look presentation with lighting and styling',
     details: ['Lighting & framing', 'Portfolio curation', 'Studio setup'],
-    spanClass: 'lg:col-span-6',
+    spanClass: 'md:col-span-6',
     layout: 'split',
     imageAspectClass: 'aspect-[3/4]',
   },
@@ -365,3 +376,73 @@ export const FAQS: FaqItem[] = [
       'Submit your details in the enrollment form above or reach out via the official OUJ WhatsApp and email details listed in the footer. Our team responds directly to enrollment and syllabus questions.',
   },
 ];
+
+export const STUDENT_TESTIMONIALS: StudentTestimonial[] = [
+  {
+    id: 't-1',
+    name: 'Ayesha Siddiqui',
+    initials: 'AS',
+    location: 'Lahore',
+    track: 'Beginners',
+    moduleHighlight: 'Module 02 · Base & Complexion',
+    quote:
+      'Before OUJ, every foundation I tried turned grey within an hour. Learning skin prep and color correction in Module 02 completely changed how my base sits.',
+    outcome: 'Confidently matches South Asian undertones for family & studio looks',
+  },
+  {
+    id: 't-2',
+    name: 'Mahnoor Tariq',
+    initials: 'MT',
+    location: 'Karachi',
+    track: 'Homemakers',
+    moduleHighlight: 'Module 04 · Soft Glam & Nikkah',
+    quote:
+      'I wanted proper salon training without leaving my kids for hours every day. Watching one focused lesson each evening let me practice calmly at home.',
+    outcome: 'Built a weekend home-studio routine around family hours',
+  },
+  {
+    id: 't-3',
+    name: 'Zoya Rehman',
+    initials: 'ZR',
+    location: 'Islamabad',
+    track: 'Bridal & Freelance',
+    moduleHighlight: 'Module 06 · Portfolio & Client Care',
+    quote:
+      'Random online videos never explained hygiene or bridal longevity. Having all 28 classes in sequence gave me a clear checklist before taking my first paid client.',
+    outcome: 'Organized a clean bridal kit & beginner freelance portfolio',
+  },
+  {
+    id: 't-4',
+    name: 'Hira Mansoor',
+    initials: 'HM',
+    location: 'Rawalpindi',
+    track: 'Beginners',
+    moduleHighlight: 'Module 03 · Eyes & Brows',
+    quote:
+      'I always struggled with hooded-eye blending and harsh eyeliner edges. The brush-control drills made soft transition shades feel intuitive in two weeks.',
+    outcome: 'Masters diffused soft-glam eyes and balanced brow framing',
+  },
+  {
+    id: 't-5',
+    name: 'Sana Farooq',
+    initials: 'SF',
+    location: 'Faisalabad',
+    track: 'Homemakers',
+    moduleHighlight: 'Module 01 · Beauty Foundations',
+    quote:
+      'The budget-conscious brush list saved me from buying expensive products I did not need. Everything taught feels realistic, respectful, and easy to follow.',
+    outcome: 'Assembled an essential 10-piece kit without overspending',
+  },
+  {
+    id: 't-6',
+    name: 'Nida Kamran',
+    initials: 'NK',
+    location: 'Dubai (Overseas PK)',
+    track: 'Bridal & Freelance',
+    moduleHighlight: 'Module 04 & 05 · Bridal & Consultation',
+    quote:
+      'Living abroad made it hard to find authentic Pakistani Nikkah and Baraat aesthetics taught properly. OUJ bridged traditional artistry with modern sanitation standards.',
+    outcome: 'Prepared signature Nikkah and festive glam packages from home',
+  },
+];
+
